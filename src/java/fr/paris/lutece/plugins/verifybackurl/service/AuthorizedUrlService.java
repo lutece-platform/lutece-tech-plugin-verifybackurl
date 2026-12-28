@@ -44,11 +44,12 @@ import jakarta.enterprise.inject.spi.CDI;
 import jakarta.servlet.http.HttpServletRequest;
 
 import org.apache.commons.lang3.StringUtils;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import fr.paris.lutece.plugins.verifybackurl.business.AuthorizedUrl;
 import fr.paris.lutece.plugins.verifybackurl.utils.VerifiyBackUrlUtils;
 import fr.paris.lutece.plugins.verifybackurl.utils.VerifyBackUrlConstants;
-import fr.paris.lutece.portal.service.util.AppLogService;
 import fr.paris.lutece.portal.service.util.AppPropertiesService;
 
 /**
@@ -57,6 +58,7 @@ import fr.paris.lutece.portal.service.util.AppPropertiesService;
 @ApplicationScoped
 public class AuthorizedUrlService
 {    
+    private static final Logger LOGGER = LogManager.getLogger( );
     private List<IAuthorizedUrlProvider> _authorizedUrlProviderList;
       /**
      * Get instance of AuthorizedUrlService
@@ -178,7 +180,8 @@ public class AuthorizedUrlService
     		 try {
     			 strUrl=new String(Base64.getUrlDecoder().decode(strUrl.getBytes( StandardCharsets.UTF_8 )));
 			} catch (IllegalArgumentException  e) {
-				AppLogService.info("the back url is not encoded in base64 {} ", strUrl,e);
+				// The value comes from the request: this is not an error of the application
+				LOGGER.debug( "The back url is not encoded in base64, it is used as it is" );
 			}
     		 
     	 }
