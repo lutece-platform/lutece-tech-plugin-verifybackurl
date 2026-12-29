@@ -33,6 +33,7 @@
  */
 package fr.paris.lutece.plugins.verifybackurl.service;
 
+import fr.paris.lutece.portal.service.security.SecurityRefusalLog;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Base64;
@@ -197,6 +198,7 @@ public class AuthorizedUrlService
              //this is for the security : if a service provide a back url,
              //but this url breaks constaints, then drop the service in session
              VerifiyBackUrlUtils.dropBackUrlInSession( request,strBackUrlSessionName );
+             SecurityRefusalLog.log( "back_url.refused", SecurityRefusalLog.REASON_NOT_ALLOWED, SecurityRefusalLog.frontOfficeAccount( request ), request, "verifybackurl" );
          }
     	
     	return VerifiyBackUrlUtils.getBackUrlInSession(request,strBackUrlSessionName);
